@@ -1,0 +1,7 @@
+A wall of dust thousands of feet high rolls into Tempe at dusk. Then the storm behind it breaks open.
+
+100 seconds over real Tempe streets: where the dust comes from, why it's dangerous, and what happens when lightning hits a power line. The recloser trips, tries again twice, locks out, and the crews bring every light back before 2 AM.
+
+Tap the locked-out feeder in the interactive version to see inside the recloser.
+
+Fictional grid and storm. Map data © OpenStreetMap contributors. Made in code, narrated with a synthetic voice.

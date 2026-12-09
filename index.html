@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haboob</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="src/haboob.css">
+</head>
+<body class="hb">
+<div id="view" aria-label="A monsoon night over Tempe, Arizona, in 3D"></div>
+<div id="tags" class="hb-tags"></div>
+
+<header class="hb-top">
+  <div class="hb-id"><span class="hb-mark">HABOOB</span><span id="h-phase">Dusk</span></div>
+  <div class="hb-clock" id="h-clock">7:30 PM</div>
+  <div class="hb-out"><span>Customers out</span><b id="h-out">0</b></div>
+</header>
+<aside class="hb-board" id="board" aria-label="Feeder status"></aside>
+<ol class="hb-ticker" id="ticker" aria-live="polite"></ol>
+<p class="hb-cap" id="cap" aria-live="polite"></p>
+<button class="hb-rc" id="rc-open" hidden></button>
+<section class="hb-rcbox" id="rcbox" hidden aria-label="Recloser cutaway">
+  <div class="hb-rcbar"><div><b id="rc-title">Inside the recloser</b><span>Why the line locked out: it trips, tries again twice, then locks out until a crew finds the fault. Generic recloser, illustrative values.</span></div><button id="rc-close">Back to the storm</button></div>
+  <iframe id="rc-frame" title="Recloser cutaway: trip, reclose twice, lock out"></iframe>
+</section>
+
+<nav class="hb-ctl">
+  <button id="pause">Pause</button>
+  <input id="scrub" type="range" min="0" max="100" step="0.1" value="0" aria-label="Film time">
+  <select id="mix" aria-label="Sound">
+    <option value="both">Narration + storm</option>
+    <option value="storm">Storm sound only</option>
+    <option value="voice">Narration only</option>
+    <option value="silent">Silent, captions</option>
+  </select>
+  <button id="wall">Wall</button>
+  <button id="dl">Download</button>
+</nav>
+
+<div class="hb-end" id="endcard" hidden>
+  <p>Every light back on before 2 AM.</p>
+  <small>Lines were down in five places tonight. Each fault was isolated, the rest of its feeder was restored by switching, then the span was repaired.</small>
+  <small class="hb-end-credit">Fictional grid and storm. Map data &copy; OpenStreetMap contributors.</small>
+</div>
+
+<section class="hb-cover" id="cover">
+  <div class="hb-card">
+    <p class="hb-eyebrow">Tempe, Arizona · a monsoon night · 100 seconds</p>
+    <h1>Haboob</h1>
+    <p>Dusk over real Tempe streets. A wall of dust rolls in from the south-east, a storm cell collapses on top of it, and lightning takes out five feeders. Watch the lights go, and the crews bring them back.</p>
+    <div class="hb-mixpick" id="mixpick" role="radiogroup" aria-label="Sound">
+      <button role="radio" data-m="both"><b>Narration + storm</b><span>The full film</span></button>
+      <button role="radio" data-m="storm"><b>Storm sound</b><span>Wind, rain, thunder</span></button>
+      <button role="radio" data-m="voice"><b>Narration only</b><span>Just the voice</span></button>
+      <button role="radio" data-m="silent"><b>Silent</b><span>Captions only</span></button>
+    </div>
+    <div class="hb-btns">
+      <button class="hb-go" id="play">Play</button>
+      <button id="wall-open" onclick="document.getElementById('wall').click()">Make a wall of phones</button>
+      <button id="dl-open">Download the film</button>
+    </div>
+    <p class="hb-note">Captions show unless you pick storm sound only. You can change the sound while it plays. Drag to look around. Space pauses. The grid, feeders, strikes and customer counts are invented.</p>
+  </div>
+</section>
+
+<section class="hb-cover" id="wallpick" hidden>
+  <div class="hb-card">
+    <p class="hb-eyebrow">Wall mode</p>
+    <h2>One storm across many screens</h2>
+    <p>Open this same page on each phone or tablet and lay them edge to edge, all the same way up. On every device pick the same layout, then tap where that device sits. Each screen draws its own slice of one camera, kept in step by the device clock.</p>
+    <div class="hb-chips" id="w-layouts"></div>
+    <div class="hb-tiles" id="w-tiles"></div>
+    <p class="hb-note">Same-size devices line up best. If one screen runs a touch behind, tap its big number while it shows to nudge it forward.</p>
+    <div class="hb-btns"><button class="hb-go" id="w-resume" hidden></button><button id="w-back">Back</button></div>
+  </div>
+</section>
+<section class="hb-cover" id="dlpick" hidden>
+  <div class="hb-card">
+    <p class="hb-eyebrow">Download</p>
+    <h2>Take the film with you</h2>
+    <p>The same 100-second film in four sound mixes. MP4, 1280 &times; 720, plays on any phone or computer.</p>
+    <div class="hb-dl" id="dl-list">
+      <button data-f="haboob-narrated.mp4"><b>Narration + storm sound</b><span>With captions</span><i data-size></i></button>
+      <button data-f="haboob-storm-sound.mp4"><b>Storm sound only</b><span>No captions</span><i data-size></i></button>
+      <button data-f="haboob-narration-only.mp4"><b>Narration only</b><span>With captions</span><i data-size></i></button>
+      <button data-f="haboob-silent.mp4"><b>Silent</b><span>With captions</span><i data-size></i></button>
+    </div>
+    <p class="hb-note" id="dl-status" aria-live="polite"></p>
+    <div class="hb-btns"><button id="dl-back">Back</button></div>
+  </div>
+</section>
+<div class="hb-tile-no" id="tile-no" hidden></div>
+<div class="hb-credits">Fictional grid and storm. Map data &copy; OpenStreetMap contributors (ODbL). Elevation: NASA SRTM via AWS Terrain Tiles. Night lights: NASA Black Marble. Trees, pools, signals and distant skylines are illustrative. Narration voiced with Kokoro text-to-speech.</div>
+
+<script src="vendor/three.global.js"></script>
+<script src="data/tempe-mesa.js"></script>
+<script src="data/valley.js"></script>
+<script src="src/haboob.js"></script>
+</body>
+</html>

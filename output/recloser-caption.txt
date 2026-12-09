@@ -1,0 +1,5 @@
+What does a recloser actually do when lightning hits the line?
+
+It opens in a few hundredths of a second, waits, and tries again. If the fault was a branch or a bird and it's gone, the power stays on. If it's still there, it tries again, and then locks out until a crew finds it.
+
+A generic three-phase vacuum recloser, cut open, in slow motion. Illustrative values, made in code.
