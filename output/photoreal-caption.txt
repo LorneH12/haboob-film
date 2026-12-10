@@ -1,0 +1,5 @@
+The same monsoon night over Tempe, made to look like real drone footage.
+
+Dusk, the dust wall, the storm breaking, whole neighbourhoods going dark, and the lights coming back street by street before 2 AM.
+
+Not real footage: the code-made Haboob film, restyled frame by frame with an AI video model (FLUX). Fictional grid and storm. Map data © OpenStreetMap contributors. Narrated with a synthetic voice.
